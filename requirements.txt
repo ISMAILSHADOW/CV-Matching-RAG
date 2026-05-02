@@ -1,0 +1,6 @@
+PyMuPDF
+chromadb
+sentence-transformers
+fastapi[standard]
+requests
+python-dotenv

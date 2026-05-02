@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV RAG Assistant</title>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <style>
+        :root {
+            --bg-main: #121212;
+            --bg-card: #1e1e1e;
+            --bg-input: #2d2d2d;
+            --text-main: #e0e0e0;
+            --text-muted: #a0a0a0;
+            --accent: #bb86fc;
+            --accent-hover: #9965f4;
+            --border: #333333;
+            --source-bg: #252525;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+            line-height: 1.6;
+        }
+
+        .chat-container {
+            border: 1px solid var(--border);
+            padding: 2rem;
+            border-radius: 12px;
+            background: var(--bg-card);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+        }
+
+        h2 { margin-top: 0; color: #ffffff; }
+        p { color: var(--text-muted); }
+
+        .controls-row {
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        select, textarea {
+            background-color: var(--bg-input);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            outline: none;
+        }
+
+        select { padding: 0.5rem; font-size: 0.9rem; cursor: pointer; }
+        select:focus, textarea:focus { border-color: var(--accent); }
+
+        textarea {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 0.75rem;
+            margin-bottom: 1rem;
+            resize: vertical;
+            font-family: inherit;
+        }
+
+        button {
+            background: var(--accent);
+            color: #121212;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: background 0.2s ease;
+        }
+
+        button:hover { background: var(--accent-hover); }
+
+        .response-box {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: var(--bg-input);
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+
+        #answerText { margin-top: 0.5rem; }
+        #answerText ul, #answerText ol { margin: 0.5rem 0; padding-left: 1.5rem; }
+        #answerText code { background: #121212; padding: 0.2rem 0.4rem; border-radius: 4px; color: var(--accent); font-family: monospace; }
+        #answerText pre code { display: block; padding: 1rem; overflow-x: auto; color: #e0e0e0; }
+
+        .source-box {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: var(--source-bg);
+            border-left: 4px solid var(--accent);
+            border-radius: 0 8px 8px 0;
+            font-size: 0.9rem;
+            color: #cccccc;
+        }
+
+        .source-box strong { color: var(--accent); }
+
+        .loader {
+            display: none;
+            margin-top: 1rem;
+            font-weight: 600;
+            color: var(--accent);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="chat-container">
+        <h2>Engineering Candidate Search</h2>
+        <p>Ask a question against the ingested CV database.</p>
+        
+        <div class="controls-row">
+            <label for="providerSelect" style="font-size: 0.9rem; color: var(--text-muted);">LLM Provider:</label>
+            <select id="providerSelect">
+                <option value="groq">Groq API (Llama 3)</option>
+                <option value="ollama">Local (Ollama)</option>
+            </select>
+        </div>
+
+        <textarea id="queryInput" rows="4" placeholder="e.g., Which candidates have experience with Docker?"></textarea>
+        <button onclick="sendQuery()">Submit Query</button>
+        <div class="loader" id="loader">Processing query via LLM...</div>
+
+        <div id="resultsArea" style="display: none;">
+            <div class="response-box">
+                <strong style="color: var(--accent);">Answer:</strong>
+                <div id="answerText"></div>
+            </div>
+            
+            <h3 style="margin-top: 2rem; color: #ffffff;">Retrieved Sources</h3>
+            <div id="sourcesArea"></div>
+        </div>
+    </div>
+
+    <script>
+        async function sendQuery() {
+            const query = document.getElementById('queryInput').value;
+            const provider = document.getElementById('providerSelect').value;
+
+            if (!query) return;
+
+            document.getElementById('loader').style.display = 'block';
+            document.getElementById('resultsArea').style.display = 'none';
+            document.getElementById('sourcesArea').innerHTML = '';
+
+            try {
+                const response = await fetch('/query', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ 
+                        query: query, 
+                        top_k: 5,
+                        provider: provider 
+                    })
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+
+                const data = await response.json();
+                
+                document.getElementById('answerText').innerHTML = marked.parse(data.answer);
+                
+                data.sources.forEach((source, index) => {
+                    const sourceDiv = document.createElement('div');
+                    sourceDiv.className = 'source-box';
+                    sourceDiv.innerHTML = `<strong>Source ${index + 1}: ${source.file_name}</strong><br><br>${source.text}`;
+                    document.getElementById('sourcesArea').appendChild(sourceDiv);
+                });
+
+                document.getElementById('resultsArea').style.display = 'block';
+            } catch (error) {
+                alert("Error connecting to the API: " + error.message);
+            } finally {
+                document.getElementById('loader').style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
