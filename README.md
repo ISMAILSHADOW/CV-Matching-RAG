@@ -4,7 +4,7 @@ This repository contains a containerized Retrieval-Augmented Generation (RAG) sy
 
 ## Prerequisites
 * Docker and Docker Compose installed on your system.
-* A free [Groq API Key](https://console.groq.com/keys) (required for the LLM inference).
+* A free [Groq API Key](https://console.groq.com/keys) or [Gemini Api Key](https://aistudio.google.com/api-keys) (required for the LLM inference).
 
 ## Installation & Deployment
 
@@ -15,9 +15,10 @@ Ensure your raw unstructured CVs (`.pdf` files) are placed inside the `data/raw/
 *(Note: A sample set of CVs should already be included in this repository).*
 
 ### Step 2: Environment Variables
-Create a `.env` file in the root directory of the project. Add your Groq API key with exactly this formatting (no quotes):
+Create a `.env` file in the root directory of the project. Add your API keys with exactly this formatting (no quotes):
 ```yaml
 GROQ_API_KEY=gsk_your_actual_api_key_here
+GEMINI_API_KEY=AIza_your_actual_api_key_here
 ```
 ### Step 3: Build and Run the Container
 Open your terminal in the root directory of the project and execute:
@@ -27,7 +28,7 @@ docker-compose up --build
 
 **What this command does:**
 1. Builds the Python 3.11 environment and installs dependencies.
-2. Executes `scripts/build_database.py` to parse the PDFs, chunk the text, and generate the embeddings using `all-MiniLM-L6-v2`. The database is saved to `data/vector_db/`.
+2. Executes `scripts/build_database.py` to parse the PDFs, chunk the text, and generate the embeddings using `intfloat/multilingual-e5-base`. The database is saved to `data/vector_db/`.
 3. Launches the FastAPI application via Uvicorn.
 
 ### Step 4: Access the Interface
