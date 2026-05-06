@@ -1,0 +1,88 @@
+[
+  {
+    "query": "Which candidates have strong algorithmic and problem solving skills?",
+    "expected_source_files": [
+      "Anas Ahmad.pdf", 
+      "Zeyad Sabry.pdf", 
+      "Ibrahim Yasser.pdf", 
+      "Mahmoud Assaf.pdf"
+    ]
+  },
+  {
+    "query": "Who has more than 2 years of experience in penetration testing?",
+    "expected_source_files": [
+      "Bipul Jaiswal.pdf", 
+      "ResumePublic.pdf",
+      "Alex Kane.pdf",
+      "Sayaan Alam.pdf"
+    ]
+  },
+  {
+    "query": "Find candidates with a background in machine learning and computer vision.",
+    "expected_source_files": [
+      "Maede Jalali.pdf", 
+      "Zeyad Sabry.pdf", 
+      "Anirudh Maiya.pdf"
+    ]
+  },
+  {
+    "query": "هل يوجد مرشحين لديهم خبرة في تصميم واجهات المستخدم؟",
+    "expected_source_files": [
+      "Dario Dominguez.pdf", 
+      "Mohammed Farish Hubiyan.pdf",
+      "Ayush Das.pdf",
+      "AbdelLatif Anaflous.pdf"
+    ]
+  },
+  {
+    "query": "Looking for a developer who knows Python and FastAPI.",
+    "expected_source_files": [
+      "Aleksandar Pesic.pdf",
+      "Mohamed Asath.pdf",
+      "Anirudh Maiya.pdf"
+    ]
+  },
+  {
+    "query": "Looking for a full-stack developer experienced with React on the frontend and Node.js or Django on the backend.",
+    "expected_source_files": [
+      "Zain Khalid.pdf", 
+      "Aleksandar Pesic.pdf", 
+      "Sajad Mahyaei.pdf", 
+      "Sami Alharb.pdf",
+      "Mohamed Asath.pdf"
+    ]
+  },
+  {
+    "query": "Find candidates with experience in data science and big data technologies.",
+    "expected_source_files": [
+      "Jens Roland.pdf"
+    ]
+  },
+  {
+    "query": "Looking for a candidate with experience in cybersecurity and ethical hacking.",
+    "expected_source_files": [
+      "Bipul Jaiswal.pdf", 
+      "Sayaan Alam.pdf", 
+      "Ismail Gamal.pdf",
+      "Alex Kane.pdf"
+    ]
+  },
+  {
+    "query": "أبحث عن مهندس برمجيات لديه خبرة قوية في إدارة قواعد البيانات الكبيرة وتحسين أدائها.",
+    "expected_source_files": [
+      "Ghislain Rodrigues.pdf",
+      "Mohamed Asath.pdf",
+      "Sami Alharb.pdf",
+      "Zain Khalid.pdf"
+    ]
+  },
+  {
+    "query": "من من المرشحين يمتلك خبرة في بناء وتطوير واجهات برمجة التطبيقات (APIs) باستخدام بايثون؟",
+    "expected_source_files": [
+      "Maede Jalali.pdf", 
+      "Ghislain Rodrigues.pdf", 
+      "Aleksandar Pesic.pdf",
+      "Sami Alharb.pdf"
+    ]
+  }
+]
