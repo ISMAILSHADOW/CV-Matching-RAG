@@ -11,7 +11,7 @@ This repository contains a containerized Retrieval-Augmented Generation (RAG) sy
 This project utilizes a multi-step Docker deployment. The `docker-compose` command will automatically run the ingestion script to build the vector database from the raw PDFs before launching the FastAPI web server.
 
 ### Step 1: Add Raw Data
-Ensure your raw unstructured CVs (`.pdf` files) are placed inside the `data/raw/` directory. 
+Ensure your raw unstructured CVs (`.pdf` files) are placed inside the `data/raw/` directory.
 *(Note: A sample set of CVs should already be included in this repository).*
 
 ### Step 2: Environment Variables
@@ -37,3 +37,12 @@ Once the terminal indicates the application is running, open your web browser an
 **http://localhost:8000**
 
 You can now use the interface to query the ingested CV database.
+
+## Evaluation & Error Analysis (Phase 4)
+
+In accordance with the project requirements to keep the printed technical report concise, all detailed empirical evaluations and system logs have been documented and hosted within the evaluation/ directory of this repository.
+
+This directory contains:
+* **`system_execution.log`**: Full system execution logs demonstrating the Docker build process, successful database initialization, and server deployment.
+* **`chunking_sample.md`**: A practical breakdown of our `140-word / 30-word overlap` chunking strategy, showcasing the Arabic NLP normalization process using `camel_tools`.
+* **`error_analysis.md`**: An in-depth architectural analysis of three specific retrieval edge-cases encountered during testing (Cross-Lingual Bias, Deductive Hallucination, and Dense vs. Boolean Retrieval Limitations).

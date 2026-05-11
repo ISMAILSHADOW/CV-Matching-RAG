@@ -1,7 +1,0 @@
-PyMuPDF
-chromadb
-sentence-transformers
-fastapi[standard]
-requests
-python-dotenv
-camel-tools
