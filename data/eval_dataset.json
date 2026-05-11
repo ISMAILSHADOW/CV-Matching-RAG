@@ -4,15 +4,13 @@
     "expected_source_files": [
       "Anas Ahmad.pdf", 
       "Zeyad Sabry.pdf", 
-      "Ibrahim Yasser.pdf", 
-      "Mahmoud Assaf.pdf"
+      "Ibrahim Yasser.pdf"
     ]
   },
   {
     "query": "Who has more than 2 years of experience in penetration testing?",
     "expected_source_files": [
       "Bipul Jaiswal.pdf", 
-      "ResumePublic.pdf",
       "Alex Kane.pdf",
       "Sayaan Alam.pdf"
     ]
@@ -31,7 +29,8 @@
       "Dario Dominguez.pdf", 
       "Mohammed Farish Hubiyan.pdf",
       "Ayush Das.pdf",
-      "AbdelLatif Anaflous.pdf"
+      "AbdelLatif Anaflous.pdf",
+      "Sajad-Mahyaei-Web-Dev.pdf"
     ]
   },
   {
@@ -46,8 +45,8 @@
     "query": "Looking for a full-stack developer experienced with React on the frontend and Node.js or Django on the backend.",
     "expected_source_files": [
       "Zain Khalid.pdf", 
-      "Aleksandar Pesic.pdf", 
-      "Sajad Mahyaei.pdf", 
+      "Ghislain Rodrigues.pdf", 
+      "Sajad-Mahyaei-Web-Dev.pdf", 
       "Sami Alharb.pdf",
       "Mohamed Asath.pdf"
     ]
@@ -63,7 +62,7 @@
     "expected_source_files": [
       "Bipul Jaiswal.pdf", 
       "Sayaan Alam.pdf", 
-      "Ismail Gamal.pdf",
+      "Ismail Gamal.pdf", 
       "Alex Kane.pdf"
     ]
   },

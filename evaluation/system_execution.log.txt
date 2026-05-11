@@ -1,0 +1,117 @@
+Windows PowerShell
+Copyright (C) Microsoft Corporation. All rights reserved.
+
+PS C:\Users\compu magic\Downloads\CV-Matching-RAG> docker-compose up --build
+#1 [internal] load local bake definitions
+... [Docker Build Context & Environment Setup]
+#10 Installing collected packages: mpmath, typing-extensions, sympy, networkx, MarkupSafe, fsspec, filelock, jinja2, torch
+#11 RUN apt-get update && apt-get install -y build-essential && pip install --no-cache-dir -r requirements.txt
+... [Dependency Resolution & Installation Successful]
+#13 exporting to image
+#13 naming to docker.io/library/cv-matching-rag-rag-backend:latest done
+[+] up 2/2
+ ✔ Image cv-matching-rag-rag-backend Built                                                                       379.5s
+ ✔ Container cv_rag_container        Recreated                                                                     5.1s
+Attaching to cv_rag_container
+cv_rag_container  | Initializing local ChromaDB...
+cv_rag_container  | Found 34 PDFs. Starting processing...
+cv_rag_container  | Processed cv-dario-dominguez-min.pdf: Generated 6 chunks.
+cv_rag_container  | Processed سيرة ذاتية تصميم الأنظمة تصميم بسيط أبيض أسود.pdf: Generated 2 chunks.
+cv_rag_container  | Processed سيرة_ذاتية_بسيطة_بالعربي_لاخصائي_نفسي_والعاملين_في_مجال_الصحة_النفسية.pdf: Generated 4 chunks.
+cv_rag_container  | Processed سيرة ذاتية عربي بتصميم بسيط بالابيض والاسود.pdf: Generated 2 chunks.
+cv_rag_container  | Processed سيرة_ذاتية_أبيض_ورمادي_بسيطة_لمدير_تسويق_إلكتروني.pdf: Generated 3 chunks.
+cv_rag_container  | Processed سيرة_ذاتية_تصميم_الأنظمة_تصميم_بسيط_أبيض_أسود.pdf: Generated 2 chunks.
+cv_rag_container  | Processed سيرة_ذاتية_عربي_بتصميم_بسيط_بالابيض_والاسود.pdf: Generated 2 chunks.
+cv_rag_container  | Processed zeyad.pdf: Generated 5 chunks.
+cv_rag_container  | Processed Resume_Mickael_Renault_Embedded_Software_Engineer.pdf: Generated 7 chunks.
+cv_rag_container  | Processed Ibrahim_CV_2026 April.pdf: Generated 3 chunks.
+cv_rag_container  | Processed resume (1).pdf: Generated 8 chunks.
+cv_rag_container  | Processed cv (copy).pdf: Generated 2 chunks.
+cv_rag_container  | Processed Aleksandar Pesic.pdf: Generated 3 chunks.
+cv_rag_container  | Processed Resume-AnirudhMaiya.pdf: Generated 6 chunks.
+cv_rag_container  | Processed Sajad-Mahyaei-Web-Dev.pdf: Generated 3 chunks.
+cv_rag_container  | Processed Engineering-CV.pdf: Generated 5 chunks.
+cv_rag_container  | Processed Mohammed-Farish-Hubiyan-CV-ProductDesigner.pdf: Generated 7 chunks.
+cv_rag_container  | Processed سيرة ذاتية أبيض ورمادي بسيطة لمدير تسويق إلكتروني.pdf: Generated 3 chunks.
+cv_rag_container  | Processed SamiAlharb-CV-20250921.pdf: Generated 4 chunks.
+cv_rag_container  | Processed Maede-Jalali-Resume.pdf: Generated 5 chunks.
+cv_rag_container  | Processed سيرة ذاتية بسيطة بالعربي لاخصائي نفسي والعاملين في مجال الصحة النفسية والعلاقات .pdf: Generated 4 chunks.
+cv_rag_container  | Processed Anas Ahmad 3amna.pdf: Generated 3 chunks.
+cv_rag_container  | Processed jens-roland-cv2025.pdf: Generated 7 chunks.
+cv_rag_container  | Processed سيرة ذاتية ATS عربي 1.pdf: Generated 1 chunks.
+cv_rag_container  | Processed CV-Ghislain-Rodrigues.pdf: Generated 7 chunks.
+cv_rag_container  | Processed INVALID_JUST_TEMPLATE_1.pdf: Generated 2 chunks.
+cv_rag_container  | Processed dan_pham_embedded_software_engineer_resume.pdf: Generated 7 chunks.
+cv_rag_container  | Processed Ayush_Das_RESUME_23.pdf: Generated 4 chunks.
+cv_rag_container  | Processed Mahmoud-Assaf.pdf: Generated 4 chunks.
+cv_rag_container  | Processed ResumePublic.pdf: Generated 7 chunks.
+cv_rag_container  | Processed d2039f00-95ea-11ea-9747-6342177db90e-Zain-Khalid-Full-Stack-Developer-Resume.pdf: Generated 7 chunks.
+cv_rag_container  | Processed Ismailshadow.pdf: Generated 2 chunks.
+cv_rag_container  | Processed resume.pdf: Generated 7 chunks.
+cv_rag_container  |
+cv_rag_container  | Phase 1 Complete. 144 total chunks embedded and stored in ../data/vector_db.
+cv_rag_container  |
+cv_rag_container  |    FastAPI  Starting production server 🚀
+cv_rag_container  |
+cv_rag_container  |             Searching for package file structure from directories with
+cv_rag_container  |             __init__.py files
+cv_rag_container  |             Importing from /app
+cv_rag_container  |
+cv_rag_container  |     module  📁 app
+cv_rag_container  |             ├── 🐍 __init__.py
+cv_rag_container  |             └── 🐍 main.py
+cv_rag_container  |
+cv_rag_container  |       code  Importing the FastAPI app object from the module with the following
+cv_rag_container  |             code:
+cv_rag_container  |
+cv_rag_container  |             from app.main import app
+cv_rag_container  |
+cv_rag_container  |        app  Using import string: app.main:app
+cv_rag_container  |
+cv_rag_container  |     server  Server started at http://0.0.0.0:8000
+cv_rag_container  |     server  Documentation at http://0.0.0.0:8000/docs
+cv_rag_container  |
+cv_rag_container  |             Logs:
+cv_rag_container  |
+cv_rag_container  |       INFO  Started server process [1]
+cv_rag_container  |       INFO  Waiting for application startup.
+cv_rag_container  |       INFO  Application startup complete.
+cv_rag_container  |       INFO  Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+
+
+Testing Logs:
+┌──(venv)─(ismailshadow㉿shadow)-[~/Programming/Python/RAG]
+└─$ python3 ./scripts/evaluate_retrieval.py
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights: 100%|███████████████████████████████████████████████████████████████████████████████████████████| 199/199 [00:00<00:00, 3530.66it/s]
+RAG SYSTEM RETRIEVAL SCORE
+Accuracy @top_k = 1): 60.00%
+Mean Reciprocal Rank (MRR): 0.6000
+RAG SYSTEM RETRIEVAL SCORE
+Accuracy @top_k = 2): 60.00%
+Mean Reciprocal Rank (MRR): 0.6500
+RAG SYSTEM RETRIEVAL SCORE
+Accuracy @top_k = 3): 53.33%
+Mean Reciprocal Rank (MRR): 0.6500
+RAG SYSTEM RETRIEVAL SCORE
+Accuracy @top_k = 4): 50.83%
+Mean Reciprocal Rank (MRR): 0.6500
+RAG SYSTEM RETRIEVAL SCORE
+Accuracy @top_k = 5): 57.67%
+Mean Reciprocal Rank (MRR): 0.6500
+RAG SYSTEM RETRIEVAL SCORE
+Accuracy @top_k = 6): 59.67%
+Mean Reciprocal Rank (MRR): 0.6500
+RAG SYSTEM RETRIEVAL SCORE
+Accuracy @top_k = 7): 59.67%
+Mean Reciprocal Rank (MRR): 0.6500
+RAG SYSTEM RETRIEVAL SCORE
+Accuracy @top_k = 8): 62.17%
+Mean Reciprocal Rank (MRR): 0.6643
+RAG SYSTEM RETRIEVAL SCORE
+Accuracy @top_k = 9): 64.17%
+Mean Reciprocal Rank (MRR): 0.6810
+RAG SYSTEM RETRIEVAL SCORE
+Accuracy @top_k = 10): 67.50%
+Mean Reciprocal Rank (MRR): 0.6935
+                                        
